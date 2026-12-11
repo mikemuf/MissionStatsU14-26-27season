@@ -134,8 +134,8 @@ a.dl2:hover{background:var(--hl)}
 </div>
 <script>
 const ROSTER=[[4,"Clayton Evert","F"],[7,"Sean Sullivan","F"],[9,"Grant Tucker","D"],[10,"Chase Hutter","F"],[14,"Sam Douglas","F/D"],[16,"Sebastian Slavik","F"],[19,"Simon Sorensen","F"],[22,"Matthew Cudio","F"],[23,"John Bryant","D"],[42,"Allan Smutek","D"],[61,"Anthony Bakiej","D"],[68,"Sasha Gresl","F"],[72,"Brady Chobar","F"],[77,"Chase Mitchell","F/D"],[86,"AJ Eggers","F"],[89,"Cash Cieslak","F"],[92,"Michael Mufarreh","D"],[96,"Kaleb Johnson","F"]];
-const MISSION_RATING=97.11;
-const OPP={"OHA Colorado":93.25,"LA Jr. Kings":95.82,"St. Louis Blues":93.62,"Nashville Jr. Predators":96.33,"Shattuck-St. Mary's":99.74,"Chicago Fury":92.83,"Team Illinois":97.05,"Chicago Phantoms":88.08,"Chicago Reapers":95.61,"Windy City Storm":93.23,"Mount St. Charles":96.22,"NJ Rockets":95.59,"Bishop Kearney Selects":96.46,"Little Caesars":96.97,"Woodbridge Wolfpack":96.60,"Mid-Fairfield":99.86,"Pittsburgh Penguins Elite":95.82};
+const MISSION_RATING=97.40;
+const OPP={"OHA Colorado":93.10,"LA Jr. Kings":96.04,"St. Louis Blues":93.88,"Nashville Jr. Predators":96.54,"Shattuck-St. Mary's":99.81,"Chicago Fury":93.03,"Team Illinois":97.30,"Chicago Phantoms":88.31,"Chicago Reapers":95.85,"Windy City Storm":93.50,"Mount St. Charles":96.36,"NJ Rockets":95.86,"Bishop Kearney Selects":96.87,"Little Caesars":97.20,"Woodbridge Wolfpack":96.80,"Mid-Fairfield":99.99,"Pittsburgh Penguins Elite":95.92};
 // events: [side, str, G, A1, A2, ICE]
 const GAMES=[
 {n:1,date:"2026-09-04",opp:"OHA Colorado",gf:7,ga:2,res:"W",ev:[
@@ -195,7 +195,9 @@ const GAMES=[
 {n:28,date:"2026-12-05",opp:"St. Louis Blues",gf:5,ga:3,res:"W",ev:[
 ["O","PP",0,0,0,null],["O","ES",0,0,0,[42,61,86,7,72]],["M","ES",16,19,7,[16,19,7,14,9]],["M","ES",22,16,61,[22,16,23,89,92]],["M","ES",86,0,0,[86,72,96,23,92]],["M","ES",16,0,0,[16,14,9,96,86]],["M","ES",96,10,92,[96,10,92,23,22]],["O","ES",0,0,0,[89,72,7,42,61]]]},
 {n:29,date:"2026-12-06",opp:"St. Louis Blues",gf:9,ga:3,res:"W",ev:[
-["M","ES",22,96,0,[22,96,4,92,23]],["M","ES",77,9,0,[77,9,96,14,10]],["M","ES",22,89,96,[22,89,96,92,42]],["M","ES",92,19,0,[92,19,23,10,16]],["O","ES",0,0,0,[19,86,23,92,4]],["O","ES",0,0,0,[68,10,14,96,9]],["O","ES",0,0,0,[16,89,10,92,23]],["M","ES",22,9,14,[22,23,92,19,4]],["M","ES",22,9,89,[22,9,89,86,14]],["M","ES",92,10,23,[92,10,23,96,4]],["M","PP",23,89,0,null],["M","ES",89,22,16,[89,22,16,61,42]]]}
+["M","ES",22,96,0,[22,96,4,92,23]],["M","ES",77,9,0,[77,9,96,14,10]],["M","ES",22,89,96,[22,89,96,92,42]],["M","ES",92,19,0,[92,19,23,10,16]],["O","ES",0,0,0,[19,86,23,92,4]],["O","ES",0,0,0,[68,10,14,96,9]],["O","ES",0,0,0,[16,89,10,92,23]],["M","ES",22,9,14,[22,23,92,19,4]],["M","ES",22,9,89,[22,9,89,86,14]],["M","ES",92,10,23,[92,10,23,96,4]],["M","PP",23,89,0,null],["M","ES",89,22,16,[89,22,16,61,42]]]},
+{n:30,date:"2026-12-11",opp:"Woodbridge Wolfpack",gf:7,ga:4,res:"W",dnp:[16],ev:[
+["O","ES",0,0,0,[9,14,10,4,19]],["M","ES",96,72,92,[96,72,92,7,23]],["O","ES",0,0,0,[22,14,89,9,7]],["M","ES",22,23,89,[22,23,89,72,92]],["M","PP",19,22,92,null],["M","ES",72,89,0,[72,89,92,23,68]],["M","SH",89,0,0,[89,14,9,19]],["O","PP",0,0,0,null,"4-on-3"],["M","ES",77,10,96,[77,10,96,92,23]],["O","PP",0,0,0,null],["M","SH",89,92,0,[89,92,86,9]]]}
 ];
 function tierOf(r,mr){const d=r-mr;return d>=0?"Tougher":d>=-2?"Even":"Weaker"}
 function compute(games){
@@ -342,11 +344,11 @@ function vGame(n){
 }
 function vOpp(){
   const opps=[...new Set(GAMES.map(g=>g.opp))].sort((a,b)=>ratings[b]-ratings[a]);
-  let h=`<h2>Opponents</h2><p class="note">Ratings come from the live 2012 Bantam Major ratings as of Dec 6 (from the live ratings site). Tiers are set against Mission's own rating: tougher is at or above Mission, even is within 2 points below, weaker is more than 2 below. Edit any number to update the tiers everywhere; edits save in this browser.</p>`;
+  let h=`<h2>Opponents</h2><p class="note">Ratings come from the live 2012 Bantam Major ratings as of Dec 11 (from the live ratings site). Tiers are set against Mission's own rating: tougher is at or above Mission, even is within 2 points below, weaker is more than 2 below. Edit any number to update the tiers everywhere; edits save in this browser.</p>`;
   h+=`<div class="tw"><table><thead><tr><th class="l">Team</th><th>Rating</th><th class="l">Strength</th><th class="l">Results</th></tr></thead><tbody>`;
   h+=`<tr class="me"><td class="l"><b>Chicago Mission</b></td><td><input class="rt" type="number" step="0.01" data-m="1" value="${mRating}" aria-label="Chicago Mission rating"></td><td class="l str">Baseline</td><td class="l">${rec(GAMES)}</td></tr>`;
   opps.forEach(o=>{const gs=GAMES.filter(g=>g.opp===o);h+=`<tr><td class="l">${esc(o)}</td><td><input class="rt" type="number" step="0.01" data-o="${esc(o)}" value="${ratings[o]}" aria-label="${esc(o)} rating"></td><td class="l"><span class="chip ${tierOf(ratings[o],mRating)}">${tierOf(ratings[o],mRating)}</span></td><td class="l">${gs.map(g=>`<a class="link" href="#game/${g.n}"><span class="res ${g.res}">${g.so?(g.res==="W"?"SOW":"SOL"):g.ot?"OTW":g.res}</span> ${g.gf}–${g.ga}</a>`).join(", ")}</td></tr>`});
-  h+=`</tbody></table></div><p style="margin-top:12px"><button class="plain" id="resetR">Reset to Dec 6 ratings</button></p>`;
+  h+=`</tbody></table></div><p style="margin-top:12px"><button class="plain" id="resetR">Reset to Dec 11 ratings</button></p>`;
   return h;
 }
 function render(){
